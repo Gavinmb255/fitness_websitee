@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101114">
+<title>FORGE — Fitness Tracker</title>
+<style>
+:root{--bg:#101114;--panel:#191b20;--panel2:#20232a;--line:#30343d;--text:#f3f4f6;--muted:#a0a5b0;--lime:#ff3434;--blue:#ff7777;--gold:#ff7777;--red:#ff5555}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#211416 0,#09090b 58%);color:var(--text);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:0 0 40px}
+header{padding:25px 18px 18px;max-width:850px;margin:auto} .brand{letter-spacing:.22em;font-size:12px;color:var(--lime);font-weight:800}.topline{display:flex;justify-content:space-between;align-items:center;gap:10px}.date{color:var(--muted);font-size:13px}h1{font-size:31px;letter-spacing:-.04em;margin:7px 0 4px}h2{font-size:18px;margin:0 0 14px}h3{font-size:14px;margin:0 0 10px;color:#e5e7eb}.sub{color:var(--muted);margin:0}
+main{max-width:850px;margin:auto;padding:0 14px;display:grid;gap:13px}.card{background:linear-gradient(145deg,#191416,#121214);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 8px 25px #0003}.hero{display:grid;grid-template-columns:110px 1fr;gap:16px;align-items:center}.ring{width:106px;height:106px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--lime) var(--p,0%),#343943 0);position:relative}.ring:before{content:"";position:absolute;inset:9px;border-radius:50%;background:#191b20}.ring strong{position:relative;font-size:25px}.ring small{display:block;font-size:10px;color:var(--muted);text-align:center;letter-spacing:.08em}.rank{font-size:12px;font-weight:800;letter-spacing:.16em;color:var(--lime)}.rankname{font-size:24px;font-weight:850;margin:3px 0}.muted{color:var(--muted)}.quote{margin-top:8px;font-size:13px;color:#d6d9df;line-height:1.45}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.stat{background:var(--panel2);border-radius:13px;padding:12px}.stat label{display:block;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.08em}.stat strong{font-size:22px;display:block;margin:5px 0 2px}.stat small{color:var(--muted)}
+.progress{height:7px;background:#343943;border-radius:9px;overflow:hidden;margin-top:9px}.progress span{display:block;height:100%;width:0;background:var(--lime);border-radius:9px;transition:width .25s}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.row.wrap{flex-wrap:wrap}.pill{border:1px solid var(--line);border-radius:99px;padding:6px 10px;color:var(--muted);font-size:11px}
+label{font-size:12px;color:var(--muted);display:block;margin-bottom:6px}input,select,textarea{width:100%;background:#101216;color:var(--text);border:1px solid #3a3f49;border-radius:10px;padding:11px;font:inherit;min-width:0}input:focus,textarea:focus{outline:1px solid var(--lime);border-color:var(--lime)}input[type=checkbox]{width:auto;accent-color:var(--lime)}.field{min-width:0}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.fields.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+button{border:0;border-radius:11px;padding:11px 14px;background:var(--lime);color:#11140d;font-weight:800;font-size:13px;cursor:pointer}button.secondary{background:#2a2e36;color:var(--text);border:1px solid #414651}button.danger{background:#3b2528;color:#ffb5b5;border:1px solid #654044}button.small{padding:8px 10px;font-size:12px}
+.tabs{display:flex;gap:8px;overflow:auto;padding:2px 0 5px}.tabs button{white-space:nowrap;background:#22252c;color:#c9cdd5;border:1px solid var(--line)}.tabs button.active{background:var(--lime);color:#11140d;border-color:var(--lime)}
+.section{display:none}.section.active{display:grid;gap:13px}.item{padding:11px 0;border-bottom:1px solid #30343d}.item:last-child{border-bottom:0}.item strong{font-size:14px}.item small{color:var(--muted)}.empty{color:var(--muted);font-size:13px;padding:8px 0}
+.checkline{display:flex;align-items:center;gap:9px;font-size:13px;color:#e5e7eb}.summary{white-space:pre-wrap;background:#101216;border:1px solid var(--line);border-radius:12px;padding:13px;font-size:12px;line-height:1.55;color:#e4e7ed}
+footer{text-align:center;color:#6f7580;font-size:11px;padding:22px 15px}
+@media(min-width:650px){main{padding:0 20px}.grid.four{grid-template-columns:repeat(4,minmax(0,1fr))}.hero{grid-template-columns:130px 1fr}.ring{width:120px;height:120px}}
+@media(max-width:390px){.hero{grid-template-columns:90px 1fr}.ring{width:88px;height:88px}.ring strong{font-size:21px}.fields.three{grid-template-columns:1fr 1fr}}
+button{background:#f02d38;color:#fff}button.secondary{background:#242024;color:#f2eeee;border-color:#463238}.tabs button.active{background:#e52b36;color:#fff;border-color:#e52b36}.progress span{background:#ed303b}.ring{background:conic-gradient(#ed303b var(--p,0%),#34343a 0)}input:focus,textarea:focus{outline:1px solid #ed303b;border-color:#ed303b}
+</style>
+</head>
+<body>
+<header>
+ <div class="topline"><div class="brand">F O R G E</div><div class="date" id="today"></div></div>
+ <h1>Build. Track. Repeat.</h1><p class="sub">Your training, nutrition & recovery command center.</p>
+</header>
+<main>
+ <section class="card hero">
+  <div class="ring" id="ring"><div><strong id="percent">0%</strong><small>DAILY GOAL</small></div></div>
+  <div><div class="rank" id="rankLabel">TODAY'S RANK</div><div class="rankname" id="rank">BRONZE</div><div class="muted" id="rankDesc">Start stacking wins.</div><div class="quote" id="quote">“Small steps every day add up to big changes.”</div></div>
+ </section>
+ <section class="grid four" id="stats">
+  <div class="stat"><label>Calories</label><strong id="calStat">0</strong><small id="calGoalText">of 2,400 kcal</small><div class="progress"><span id="calBar"></span></div></div>
+  <div class="stat"><label>Protein</label><strong id="proStat">0g</strong><small id="proGoalText">of 180g</small><div class="progress"><span id="proBar"></span></div></div>
+  <div class="stat"><label>Water</label><strong id="waterStat">0 oz</strong><small id="waterGoalText">of 100 oz</small><div class="progress"><span id="waterBar"></span></div></div>
+  <div class="stat"><label>Training</label><strong id="trainStat">Pending</strong><small id="trainSub">Workout or rest day</small><div class="progress"><span id="trainBar"></span></div></div>
+ </section>
+ <nav class="tabs">
+  <button class="active" data-tab="todayTab">Today</button><button data-tab="foodTab">Nutrition</button><button data-tab="workoutTab">Workout</button><button data-tab="goalsTab">Goals</button><button data-tab="historyTab">Journal</button><button data-tab="weekTab">Weekly</button><button data-tab="planTab">Planner</button><button data-tab="achieveTab">Achievements</button>
+ </nav>
+ <section class="section active" id="todayTab">
+  <div class="card"><div class="row"><h2>Daily checklist</h2><span class="pill" id="checkCount">0 / 4 complete</span></div><div id="checklist" class="empty">Your daily targets will appear here.</div></div>
+  <div class="card"><h2>Quick log</h2><div class="fields">
+   <div class="field"><label>Body weight (lb)</label><input id="bodyWeight" type="number" step=".1" placeholder="e.g. 189"></div>
+   <div class="field"><label>Gym time (minutes)</label><input id="gymMinutes" type="number" min="0" placeholder="e.g. 75"></div>
+   <div class="field"><label>Cardio (minutes)</label><input id="cardioMinutes" type="number" min="0" placeholder="e.g. 20"></div>
+   <div class="field"><label>Steps (optional)</label><input id="steps" type="number" min="0" placeholder="e.g. 12000"></div>
+  </div><div style="height:12px"></div><div class="row wrap"><label class="checkline"><input id="restDay" type="checkbox"> Today is a planned rest day</label><button class="small" id="saveQuick">Save daily details</button></div></div>
+  <div class="card"><h2>Daily snapshot</h2><p class="muted" style="font-size:12px;margin-top:-5px">Your end-of-day recap updates as you log progress.</p><div id="snapshot" class="summary"></div><div style="height:10px"></div><div class="row wrap"><button id="copySummary">Copy journal summary</button><button class="secondary" id="downloadSummary">Save summary .txt</button></div></div>
+ </section>
+ <section class="section" id="foodTab">
+  <div class="card"><h2>Log food</h2><div class="fields">
+   <div class="field"><label>Food / meal</label><input id="foodName" placeholder="e.g. Chicken and rice"></div>
+   <div class="field"><label>Calories</label><input id="foodCalories" type="number" min="0" placeholder="e.g. 520"></div>
+   <div class="field"><label>Protein (g)</label><input id="foodProtein" type="number" min="0" placeholder="e.g. 48"></div>
+   <div class="field"><label>Carbs (g) optional</label><input id="foodCarbs" type="number" min="0" placeholder="optional"></div>
+   <div class="field"><label>Fat (g) optional</label><input id="foodFat" type="number" min="0" placeholder="optional"></div>
+  </div><div style="height:12px"></div><button id="addFood">Add food entry</button></div>
+  <div class="card"><div class="row"><h2>Food log</h2><span class="pill" id="foodCount">0 entries</span></div><div id="foodList" class="empty">No food logged yet.</div></div>
+  <div class="card"><h2>Water tracker</h2><div class="row wrap"><div><strong style="font-size:24px" id="waterBig">0 oz</strong><div class="muted" style="font-size:12px">Water logged today</div></div><div class="row"><button class="small" data-water="8">+8 oz</button><button class="small" data-water="16">+16 oz</button><button class="small" data-water="24">+24 oz</button></div></div><div style="height:10px"></div><div class="fields"><div class="field"><label>Custom amount (oz)</label><input id="waterCustom" type="number" min="1" placeholder="e.g. 12"></div><div style="display:flex;align-items:end"><button id="addWater" class="secondary" style="width:100%">Add water</button></div></div></div>
+ </section>
+ <section class="section" id="workoutTab">
+  <div class="card"><h2>Workout session</h2><div class="fields">
+   <div class="field"><label>Workout focus</label><input id="workoutFocus" placeholder="e.g. Push / Upper body"></div>
+   <div class="field"><label>Exercise</label><input id="exerciseName" placeholder="e.g. Incline dumbbell press"></div>
+   <div class="field"><label>Sets</label><input id="sets" type="number" min="1" placeholder="e.g. 3"></div>
+   <div class="field"><label>Reps</label><input id="reps" placeholder="e.g. 8–12"></div>
+   <div class="field"><label>Weight used (lb)</label><input id="liftWeight" type="number" min="0" step=".5" placeholder="e.g. 45"></div>
+   <div class="field"><label>Rest between sets (sec)</label><input id="restSeconds" type="number" min="0" placeholder="e.g. 90"></div>
+  </div><div style="height:12px"></div><button id="addExercise">Add exercise</button><div id="exerciseList" class="empty">No exercises logged yet.</div><div style="height:10px"></div><div class="row wrap"><button id="markWorkout">Mark workout complete</button><button class="secondary" id="clearWorkout">Clear workout entries</button></div></div>
+  <div class="card"><h2>Cardio & recovery notes</h2><div class="field"><label>Cardio type / details</label><input id="cardioType" placeholder="e.g. Incline treadmill, 20 min"></div><div style="height:10px"></div><div class="field"><label>Notes (energy, soreness, sleep, etc.)</label><textarea id="notes" rows="3" placeholder="How did you feel today?"></textarea></div><div style="height:10px"></div><button class="secondary" id="saveNotes">Save notes</button></div>
+ </section>
+ <section class="section" id="goalsTab">
+  <div class="card"><h2>Your daily targets</h2><p class="muted" style="font-size:12px;margin-top:-5px">Change these any time. Calorie needs are individual; use a target that fits your plan.</p><div class="fields">
+   <div class="field"><label>Calories (kcal)</label><input id="goalCalories" type="number" min="1"></div>
+   <div class="field"><label>Protein (g)</label><input id="goalProtein" type="number" min="1"></div>
+   <div class="field"><label>Water (oz)</label><input id="goalWater" type="number" min="1"></div>
+   <div class="field"><label>Target body weight (lb)</label><input id="targetWeight" type="number" step=".1" placeholder="Optional"></div>
+  </div><div style="height:12px"></div><button id="saveGoals">Save targets</button></div>
+  <div class="card"><h2>How your rank works</h2><div class="item"><strong style="color:#c18b59">BRONZE · 0–49%</strong><br><small>You've started. Keep building momentum.</small></div><div class="item"><strong style="color:#c4c9d2">SILVER · 50–74%</strong><br><small>Good work. You're building consistency.</small></div><div class="item"><strong style="color:#f3c969">GOLD · 75–99%</strong><br><small>Strong day. You're close to full completion.</small></div><div class="item"><strong style="color:#82b7ff">DIAMOND · 100%</strong><br><small>All four daily targets completed.</small></div><p class="muted" style="font-size:11px">Daily score is based on calories, protein, water, and marking a workout or planned rest day. It is a motivational tracker, not a measure of your worth or health.</p></div>
+ </section>
+ <section class="section" id="historyTab">
+  <div class="card"><div class="row"><h2>Journal history</h2><button class="secondary small" id="exportData">Export all data</button></div><p class="muted" style="font-size:12px;margin-top:-5px">Your saved daily summaries on this device/browser.</p><div id="historyList" class="empty">Your completed days will show here.</div></div>
+ </section>
+
+ <section class="section" id="weekTab">
+  <div class="card"><div class="row"><h2>Weekly performance</h2><span class="pill" id="weekRange">Last 7 days</span></div>
+   <div class="grid four" id="weekStats"></div><div id="weekBars" style="display:grid;gap:10px;margin-top:14px"></div>
+   <p class="muted" style="font-size:12px;margin-bottom:0">Weekly scores are averages of the days you have logged. A rest day counts as a completed training target.</p>
+  </div>
+  <div class="card"><h2>Weekly consistency</h2><div id="weekMessage" class="summary"></div></div>
+ </section>
+ <section class="section" id="planTab">
+  <div class="card"><h2>Your physique target</h2><p class="muted" style="font-size:12px;margin-top:-5px">Set the direction of your plan. These are planning targets, not a medical assessment.</p>
+   <div class="fields">
+    <div class="field"><label>Current weight (lb)</label><input id="physCurrent" type="number" step=".1" placeholder="189"></div>
+    <div class="field"><label>Target weight (lb)</label><input id="physTarget" type="number" step=".1" placeholder="Optional"></div>
+    <div class="field"><label>Main focus</label><select id="physFocus"><option>Build muscle while reducing fat</option><option>Build muscle</option><option>Fat loss while maintaining muscle</option><option>Strength and performance</option></select></div>
+    <div class="field"><label>Training days per week</label><select id="physDays"><option>3</option><option selected>4</option><option>5</option><option>6</option></select></div>
+   </div><div style="height:10px"></div><button id="savePhysique">Save physique goal</button><div id="physiqueFeedback" class="summary" style="margin-top:12px"></div>
+  </div>
+  <div class="card"><div class="row"><h2>Editable workout planner</h2><span class="pill">Your weekly template</span></div>
+   <div class="fields">
+    <div class="field"><label>Day</label><select id="planDay"><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option><option>Saturday</option><option>Sunday</option></select></div>
+    <div class="field"><label>Focus / muscle group</label><input id="planMuscle" placeholder="e.g. Back"></div>
+    <div class="field"><label>Exercise</label><input id="planExercise" placeholder="e.g. Chest-supported row"></div>
+    <div class="field"><label>Sets</label><input id="planSets" type="number" min="1" max="10" value="3"></div>
+    <div class="field"><label>Rep range</label><input id="planReps" placeholder="8–12"></div>
+    <div class="field"><label>Notes / alternative</label><input id="planNotes" placeholder="Pain-free variation, cues..."></div>
+   </div><div style="height:10px"></div><button id="addPlan">Add to plan</button>
+   <div id="planList" style="margin-top:10px"></div><div id="planFeedback" class="summary" style="margin-top:12px"></div>
+  </div>
+  <div class="card"><h2>Plan quality check</h2><p class="muted" style="font-size:12px">FORGE checks the schedule you build for basic balance, training frequency and weekly set volume. It cannot diagnose pain or guarantee a program is optimal. Because painful shoulder movements have been an issue, keep painful presses/pulls out of the plan and use comfortable alternatives.</p></div>
+ </section>
+ <section class="section" id="achieveTab">
+  <div class="card"><div class="row"><h2>FORGE level</h2><span class="pill" id="levelPill">Level 1</span></div>
+   <div class="rankname" id="levelName">ROOKIE</div><div class="muted" id="xpText">0 XP earned</div><div class="progress"><span id="xpBar"></span></div><div class="quote" id="levelQuote">Every session is a chance to earn progress.</div>
+  </div>
+  <div class="card"><div class="row"><h2>Achievement board</h2><span class="pill" id="achievementCount">0 unlocked</span></div><div id="achievementBoard" class="grid"></div></div>
+  <div class="card"><h2>Milestone feed</h2><div id="milestoneFeed" class="summary">Your achievements and personal milestones will appear here.</div></div>
+  <div class="card"><h2>Competitive notifications</h2><p class="muted" style="font-size:12px">FORGE only celebrates milestones it can verify from your own entries—workout counts, logged streaks, protein targets, cardio minutes and weekly consistency. It does not estimate population rankings or claim you are in a percentile without reliable comparison data.</p><div class="muted" id="notifyStatus" style="font-size:12px;margin-top:8px">Verified milestone messages appear on your achievement board. External push notifications are not enabled in this version.</div></div>
+ </section>
+</main>
+<footer>FORGE · Progress over perfection · Your data stays in this browser on this device.</footer>
+<script>
+const $=id=>document.getElementById(id);
+const todayKey=()=>new Date().toLocaleDateString('en-CA');
+const defaults={calories:2400,protein:180,water:100,targetWeight:""};
+let goals={...defaults}, days={}, dayKey=todayKey(), day;
+function fresh(){return {foods:[],water:0,exercises:[],focus:"",workoutDone:false,restDay:false,bodyWeight:"",gymMinutes:"",cardioMinutes:"",steps:"",cardioType:"",notes:""}}
+function load(){try{goals={...defaults,...JSON.parse(localStorage.getItem('forgeGoals')||'{}')};days=JSON.parse(localStorage.getItem('forgeDays')||'{}')}catch(e){goals={...defaults};days={}}day=days[dayKey]||fresh();days[dayKey]=day}
+function save(){days[dayKey]=day;localStorage.setItem('forgeDays',JSON.stringify(days));localStorage.setItem('forgeGoals',JSON.stringify(goals));render()}
+function totals(){return day.foods.reduce((a,f)=>({cal:a+Number(f.cal||0),pro:a+Number(f.pro||0)}),{cal:0,pro:0})}
+function pct(x,g){return g>0?Math.min(100,Math.round(x/g*100)):0}
+function score(){let t=totals();let workout=day.workoutDone||day.restDay;return Math.round((pct(t.cal,goals.calories)+pct(t.pro,goals.protein)+pct(day.water,goals.water)+(workout?100:0))/4)}
+function rank(s){return s>=100?['DIAMOND','All four daily targets are complete. Excellent consistency.']:s>=75?['GOLD','Strong progress. Finish the last piece.']:s>=50?['SILVER','You're building momentum. Keep going.']:['BRONZE','Every entry is a step forward. Start with one win.']}
+function quote(s){if(s===100)return '“You showed up for yourself today. Keep that standard.”';if(s>=75)return '“You are closer than you were yesterday. Finish strong.”';if(s>=50)return '“Consistency is built one decision at a time.”';if(s>=25)return '“Momentum starts when you take the next step.”';return '“Small steps every day add up to big changes.”'}
+function setBar(id,p){$(id).style.width=p+'%'}
+function render(){
+ let t=totals(),s=score(),r=rank(s),work=day.workoutDone||day.restDay;
+ $('today').textContent=new Date().toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric',year:'numeric'});
+ $('percent').textContent=s+'%';$('ring').style.setProperty('--p',s+'%');$('rank').textContent=r[0];$('rankDesc').textContent=r[1];$('quote').textContent=quote(s);
+ $('calStat').textContent=t.cal.toLocaleString();$('proStat').textContent=t.pro+'g';$('waterStat').textContent=day.water+' oz';$('waterBig').textContent=day.water+' oz';
+ $('calGoalText').textContent='of '+Number(goals.calories).toLocaleString()+' kcal';$('proGoalText').textContent='of '+goals.protein+'g';$('waterGoalText').textContent='of '+goals.water+' oz';
+ setBar('calBar',pct(t.cal,goals.calories));setBar('proBar',pct(t.pro,goals.protein));setBar('waterBar',pct(day.water,goals.water));setBar('trainBar',work?100:0);
+ $('trainStat').textContent=day.workoutDone?'Complete':day.restDay?'Rest day':'Pending';$('trainSub').textContent=day.workoutDone?'Workout logged':day.restDay?'Recovery counts':'Workout or rest day';
+ let checks=[['Calories',t.cal>=goals.calories],['Protein',t.pro>=goals.protein],['Water',day.water>=goals.water],['Workout or rest day',work]];
+ $('checkCount').textContent=checks.filter(x=>x[1]).length+' / 4 complete';$('checklist').innerHTML=checks.map(x=>`<div class="item row"><span>${x[0]}</span><strong style="color:${x[1]?'var(--lime)':'var(--muted)'}">${x[1]?'✓ Complete':'In progress'}</strong></div>`).join('');
+ $('foodCount').textContent=day.foods.length+' entries';$('foodList').innerHTML=day.foods.length?day.foods.map((f,i)=>`<div class="item row"><div><strong>${esc(f.name||'Food entry')}</strong><br><small>${f.cal||0} kcal · ${f.pro||0}g protein${f.carbs!==''?' · '+f.carbs+'g carbs':''}${f.fat!==''?' · '+f.fat+'g fat':''}</small></div><button class="danger small" onclick="removeFood(${i})">Remove</button></div>`).join(''):'No food logged yet.';
+ $('exerciseList').innerHTML=day.exercises.length?day.exercises.map((e,i)=>`<div class="item row"><div><strong>${esc(e.name)}</strong><br><small>${e.sets} sets × ${esc(e.reps)} reps · ${e.weight||0} lb · ${e.rest||0}s rest</small></div><button class="danger small" onclick="removeExercise(${i})">Remove</button></div>`).join(''):'No exercises logged yet.';
+ $('bodyWeight').value=day.bodyWeight;$('gymMinutes').value=day.gymMinutes;$('cardioMinutes').value=day.cardioMinutes;$('steps').value=day.steps;$('restDay').checked=day.restDay;
+ $('workoutFocus').value=day.focus;$('cardioType').value=day.cardioType;$('notes').value=day.notes;
+ $('snapshot').textContent=summaryText();
+ $('historyList').innerHTML=Object.keys(days).sort().reverse().map(k=>{let d=days[k],tt=d.foods.reduce((a,f)=>({cal:a.cal+Number(f.cal||0),pro:a.pro+Number(f.pro||0)}),{cal:0,pro:0}),sc=calcDayScore(d);return `<div class="item row"><div><strong>${k===dayKey?'Today':new Date(k+'T12:00:00').toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'})}</strong><br><small>${tt.cal} kcal · ${tt.pro}g protein · ${d.water} oz water</small></div><span class="pill">${rank(sc)[0]} · ${sc}%</span></div>`}).join('')||'No saved days yet.';
+}
+function calcDayScore(d){let t=d.foods.reduce((a,f)=>({cal:a.cal+Number(f.cal||0),pro:a.pro+Number(f.pro||0)}),{cal:0,pro:0});return Math.round((pct(t.cal,goals.calories)+pct(t.pro,goals.protein)+pct(d.water,goals.water)+((d.workoutDone||d.restDay)?100:0))/4)}
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function summaryText(){let t=totals(),s=score(),r=rank(s)[0];return `FORGE — DAILY FITNESS JOURNAL\n${new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric',year:'numeric'})}\n\nDAILY SCORE: ${s}% — ${r}\nCalories: ${t.cal} / ${goals.calories} kcal\nProtein: ${t.pro} / ${goals.protein} g\nWater: ${day.water} / ${goals.water} oz\nTraining: ${day.workoutDone?'Workout completed':day.restDay?'Planned rest day':'Not marked complete'}\n\nBODY & ACTIVITY\nBody weight: ${day.bodyWeight||'—'} lb\nGym time: ${day.gymMinutes||'—'} min\nCardio: ${day.cardioMinutes||'—'} min${day.cardioType?' — '+day.cardioType:''}\nSteps: ${day.steps||'—'}\n\nFOOD LOG\n${day.foods.map(f=>`• ${f.name}: ${f.cal||0} kcal, ${f.pro||0}g protein`).join('\n')||'No food entries'}\n\nWORKOUT — ${day.focus||'Not specified'}\n${day.exercises.map(e=>`• ${e.name}: ${e.sets} × ${e.reps}, ${e.weight||0} lb, ${e.rest||0}s rest`).join('\n')||'No exercises logged'}\n\nNOTES\n${day.notes||'—'}\n\n“${quote(s).replace(/[“”]/g,'')}”`}
+function removeFood(i){day.foods.splice(i,1);save()}function removeExercise(i){day.exercises.splice(i,1);save()}
+document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.section').forEach(x=>x.classList.remove('active'));b.classList.add('active');$(b.dataset.tab).classList.add('active')}));
+$('addFood').onclick=()=>{let name=$('foodName').value.trim();if(!name&&!$('foodCalories').value&&!$('foodProtein').value)return;day.foods.push({name,cal:$('foodCalories').value||0,pro:$('foodProtein').value||0,carbs:$('foodCarbs').value,fat:$('foodFat').value});['foodName','foodCalories','foodProtein','foodCarbs','foodFat'].forEach(id=>$(id).value='');save()};
+document.querySelectorAll('[data-water]').forEach(b=>b.onclick=()=>{day.water+=Number(b.dataset.water);save()});
+$('addWater').onclick=()=>{let n=Number($('waterCustom').value);if(n>0){day.water+=n;$('waterCustom').value='';save()}};
+$('addExercise').onclick=()=>{let name=$('exerciseName').value.trim();if(!name)return;day.focus=$('workoutFocus').value;day.exercises.push({name,sets:$('sets').value||1,reps:$('reps').value||'—',weight:$('liftWeight').value||0,rest:$('restSeconds').value||0});['exerciseName','sets','reps','liftWeight','restSeconds'].forEach(id=>$(id).value='');save()};
+$('markWorkout').onclick=()=>{day.workoutDone=true;day.restDay=false;save()};
+$('clearWorkout').onclick=()=>{if(confirm('Clear all exercises logged today?')){day.exercises=[];day.workoutDone=false;save()}};
+$('saveQuick').onclick=()=>{['bodyWeight','gymMinutes','cardioMinutes','steps'].forEach(id=>day[id]=$(id).value);day.restDay=$('restDay').checked;if(day.restDay)day.workoutDone=false;save()};
+$('saveNotes').onclick=()=>{day.cardioType=$('cardioType').value;day.notes=$('notes').value;save()};
+$('saveGoals').onclick=()=>{goals.calories=Math.max(1,Number($('goalCalories').value)||defaults.calories);goals.protein=Math.max(1,Number($('goalProtein').value)||defaults.protein);goals.water=Math.max(1,Number($('goalWater').value)||defaults.water);goals.targetWeight=$('targetWeight').value;save();alert('Daily targets saved.')};
+$('copySummary').onclick=async()=>{try{await navigator.clipboard.writeText(summaryText());alert('Journal summary copied. Paste it into Notes.')}catch(e){alert('Copy is unavailable here. Use Save summary .txt instead.')}};
+$('downloadSummary').onclick=()=>{let a=document.createElement('a'),u=URL.createObjectURL(new Blob([summaryText()],{type:'text/plain'}));a.href=u;a.download='FORGE-'+dayKey+'.txt';a.click();URL.revokeObjectURL(u)};
+$('exportData').onclick=()=>{let a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify({goals,days},null,2)],{type:'application/json'}));a.href=u;a.download='FORGE-backup.json';a.click();URL.revokeObjectURL(u)};
+function init(){load();$('goalCalories').value=goals.calories;$('goalProtein').value=goals.protein;$('goalWater').value=goals.water;$('targetWeight').value=goals.targetWeight||'';render()}
+init();
+</script>
+
+<script>
+/* FORGE progression, weekly analytics, planner and achievements */
+const extraDefaults={physique:{current:"",target:"",focus:"Build muscle while reducing fat",days:"4"},planner:[]};
+let extra=(()=>{try{return {...extraDefaults,...JSON.parse(localStorage.getItem('forgeExtra')||'{}')}}catch(e){return {...extraDefaults}}})();
+function saveExtra(){localStorage.setItem('forgeExtra',JSON.stringify(extra));renderExtras()}
+const baseSave=save;
+save=function(){baseSave();renderExtras()};
+function dateKey(d){return d.toLocaleDateString('en-CA')}
+function lastSeven(){
+ const arr=[]; for(let i=6;i>=0;i--){let d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-i);let k=dateKey(d);arr.push({key:k,label:d.toLocaleDateString(undefined,{weekday:'short'}),day:days[k]||null})}return arr;
+}
+function dayScore(d){if(!d)return 0;return calcDayScore(d)}
+function xpTotal(){
+ let total=0; Object.values(days).forEach(d=>{let s=dayScore(d);total+=Math.round(s/10)*10;if(d.exercises?.length)total+=10});return total;
+}
+function levelInfo(xp){
+ let level=Math.floor(xp/250)+1,within=xp%250;
+ let names=['ROOKIE','CONTENDER','GRINDER','VETERAN','ELITE','BEAST MODE','LEGEND'];
+ return {level,name:names[Math.min(names.length-1,Math.floor((level-1)/2))],within,next:250,progress:within/250*100};
+}
+const achievements=[
+ ['first_log','First Entry','Log your first day in FORGE','✦',()=>Object.keys(days).length>=1],
+ ['first_workout','First Session','Log your first completed workout','◆',()=>Object.values(days).some(d=>d.workoutDone)],
+ ['protein_7','Protein Focus','Hit your protein target on 7 logged days','⬡',()=>Object.values(days).filter(d=>d.foods.reduce((a,f)=>a+Number(f.pro||0),0)>=goals.protein).length>=7],
+ ['week_3','Three-Day Drive','Complete 3 workouts or planned rest days in one week','▲',()=>lastSeven().filter(x=>x.day&&(x.day.workoutDone||x.day.restDay)).length>=3],
+ ['week_5','Five-Day Consistency','Complete 5 workouts or planned rest days in one week','★',()=>lastSeven().filter(x=>x.day&&(x.day.workoutDone||x.day.restDay)).length>=5],
+ ['streak_3','Three-Day Streak','Log a workout or planned rest day 3 days in a row','⚡',()=>streak()>=3],
+ ['streak_7','One-Week Streak','Log a workout or planned rest day 7 days in a row','🔥',()=>streak()>=7],
+ ['diamond','Diamond Day','Earn a 100% daily score','◇',()=>Object.values(days).some(d=>dayScore(d)===100)],
+ ['weight_5','Progress Check','Log body weight on 5 different days','●',()=>Object.values(days).filter(d=>Number(d.bodyWeight)>0).length>=5],
+ ['cardio_100','Cardio Builder','Log 100 total minutes of cardio','⌁',()=>Object.values(days).reduce((a,d)=>a+Number(d.cardioMinutes||0),0)>=100],
+ ['month_12','Monthly Momentum','Log 12 days in a calendar month','✧',()=>{let m=new Date().toISOString().slice(0,7);return Object.keys(days).filter(k=>k.startsWith(m)).length>=12}],
+ ['xp_1000','Four Digits','Earn 1,000 XP','♛',()=>xpTotal()>=1000]
+];
+function streak(){let n=0,d=new Date();d.setHours(12,0,0,0);for(let i=0;i<90;i++){let k=dateKey(d),x=days[k];if(x&&(x.workoutDone||x.restDay)){n++;d.setDate(d.getDate()-1)}else break}return n}
+function unlocked(){return achievements.filter(a=>{try{return a[4]()}catch(e){return false}})}
+function feedbackPlanner(){
+ const p=extra.planner||[],groups={};p.forEach(x=>{let g=(x.muscle||'Other').toLowerCase();groups[g]=(groups[g]||0)+Number(x.sets||0)});
+ let count=Object.keys(groups).length,daysUsed=new Set(p.map(x=>x.day)).size,notes=[];
+ if(!p.length)notes.push('Add exercises to start building your weekly plan.');
+ else {
+  if(daysUsed>Number(extra.physique.days||4))notes.push('Your plan uses '+daysUsed+' days, above your selected '+extra.physique.days+' training days. Consider consolidating or adding recovery.');
+  if(daysUsed<2)notes.push('Your plan currently uses '+daysUsed+' day(s). Check that this matches your intended weekly frequency.');
+  Object.entries(groups).forEach(([g,s])=>{if(s>20)notes.push(g+': '+s+' planned sets. That may be a lot to recover from; consider reducing volume or spreading it out.');else if(s<6)notes.push(g+': '+s+' planned sets. This is a modest amount; check whether it matches your priority.');});
+  if(!notes.length)notes.push('Your plan looks reasonably distributed based on the entries so far. Progress gradually and keep recovery days.');
+ }
+ if(p.some(x=>/bench|overhead press|upright row|dip/i.test(x.exercise||'')))notes.push('Shoulder check: you included a movement that can bother some shoulders. Keep it only if fully comfortable; swap it if it causes pinching or pain.');
+ return 'PLAN FEEDBACK\n'+notes.map(x=>'• '+x).join('\n')+'\n\nThis is a basic volume/frequency check—not a medical or individualized coaching assessment.';
+}
+function renderExtras(){
+ if(!$('weekStats'))return;
+ let w=lastSeven(),logged=w.filter(x=>x.day),avg=logged.length?Math.round(logged.reduce((a,x)=>a+dayScore(x.day),0)/logged.length):0;
+ let sessions=w.filter(x=>x.day&&(x.day.workoutDone||x.day.restDay)).length;
+ let workouts=w.filter(x=>x.day&&x.day.workoutDone).length;
+ let mins=w.reduce((a,x)=>a+Number(x.day?.gymMinutes||0),0);
+ $('weekStats').innerHTML=[['Avg. score',avg+'%'],['Training / rest',sessions+'/7'],['Workouts',workouts],['Gym time',mins+' min']].map(x=>`<div class="stat"><label>${x[0]}</label><strong>${x[1]}</strong></div>`).join('');
+ $('weekBars').innerHTML=w.map(x=>{let s=dayScore(x.day);return `<div><div class="row"><span>${x.label}</span><strong>${x.day?s+'%':'—'}</strong></div><div class="progress"><span style="width:${s}%"></span></div></div>`}).join('');
+ $('weekMessage').textContent=logged.length?`You logged ${logged.length} of the last 7 days and completed ${sessions} workout/rest-day targets. ${sessions>=5?'Strong consistency—you're building a repeatable routine.':sessions>=3?'Good momentum. Keep stacking manageable weeks.':'Your next win is simply getting the next planned session or recovery day logged.'}`:'Start logging your days and your weekly performance will build here.';
+ $('levelPill').textContent='Level '+levelInfo(xpTotal()).level;$('levelName').textContent=levelInfo(xpTotal()).name;$('xpText').textContent=xpTotal()+' XP · '+levelInfo(xpTotal()).within+' / 250 XP to next level';$('xpBar').style.width=levelInfo(xpTotal()).progress+'%';
+ $('levelQuote').textContent=levelInfo(xpTotal()).level>=10?'You have built serious momentum. Keep earning it.':'Every logged day earns XP. Consistency levels you up.';
+ $('achievementCount').textContent=unlocked().length+' / '+achievements.length+' unlocked';
+ $('achievementBoard').innerHTML=achievements.map(a=>{let yes=unlocked().some(u=>u[0]===a[0]);return `<div class="stat" style="opacity:${yes?1:.42};border:1px solid ${yes?'#a52b32':'#34343a'}"><div style="font-size:22px;color:${yes?'#ff424b':'#777'}">${yes?a[3]:'🔒'}</div><strong style="font-size:13px">${a[1]}</strong><small>${yes?'UNLOCKED':'LOCKED'} · ${a[2]}</small></div>`}).join('');
+ $('milestoneFeed').textContent=unlocked().length?unlocked().map(a=>'✓ '+a[1]+' — '+a[2]).join('\n'):'No achievements unlocked yet. Your first entry, first workout and consistency milestones are waiting.';
+ $('planList').innerHTML=(extra.planner||[]).length?extra.planner.map((x,i)=>`<div class="item row"><div><strong>${esc(x.day)} · ${esc(x.exercise)}</strong><br><small>${esc(x.muscle)} · ${x.sets} sets × ${esc(x.reps)}${x.notes?' · '+esc(x.notes):''}</small></div><button class="danger small" onclick="removePlan(${i})">Remove</button></div>`).join(''):'<div class="empty">Your weekly workout plan is empty. Add exercises above.</div>';
+ $('planFeedback').textContent=feedbackPlanner();
+ $('physCurrent').value=extra.physique.current||'';$('physTarget').value=extra.physique.target||'';$('physFocus').value=extra.physique.focus||'Build muscle while reducing fat';$('physDays').value=extra.physique.days||'4';
+ $('physiqueFeedback').textContent=`FOCUS: ${extra.physique.focus}\nTRAINING FREQUENCY: ${extra.physique.days} days per week\n${extra.physique.target?'WEIGHT TARGET: '+extra.physique.target+' lb':'Set a target weight if you want one.'}\n\nFor a muscle-building/recomposition goal, prioritize progressive training, sufficient protein, sleep and a sustainable calorie target. Review your trend over several weeks rather than reacting to one weigh-in.`;
+}
+function removePlan(i){extra.planner.splice(i,1);saveExtra()}
+$('addPlan').onclick=()=>{let exercise=$('planExercise').value.trim();if(!exercise)return;extra.planner.push({day:$('planDay').value,muscle:$('planMuscle').value.trim()||'Other',exercise,sets:$('planSets').value||3,reps:$('planReps').value||'8–12',notes:$('planNotes').value});['planMuscle','planExercise','planReps','planNotes'].forEach(id=>$(id).value='');$('planSets').value=3;saveExtra()};
+$('savePhysique').onclick=()=>{extra.physique={current:$('physCurrent').value,target:$('physTarget').value,focus:$('physFocus').value,days:$('physDays').value};saveExtra()};
+
+renderExtras();
+</script>
+
+</body></html>
